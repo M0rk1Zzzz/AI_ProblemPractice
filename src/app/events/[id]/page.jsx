@@ -240,7 +240,7 @@ export default function EventPage({ params }) {
                                         <span className="font-semibold text-red-700">{"Мест нет"}</span>
                                     </p>
                                 ) : (
-                                    <p className="text-center text-sm text-gray-500 mb-4">Свободных мест: <span className="font-semibold text-indigo-600">{event.maxParticipants - inscriptions.length * 2}</span>
+                                    <p className="text-center text-sm text-gray-500 mb-4">Свободных мест: <span className="font-semibold text-indigo-600">{event.maxParticipants - inscriptions.length}</span>
                                     </p>
                                 )}
 

@@ -1,7 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
-import bcrypt from 'bcryptjs';
 
 const dataDir = path.join(process.cwd(), 'local-data');
 mkdirSync(dataDir, { recursive: true });
@@ -27,12 +26,6 @@ if (!seeded) {
         db.exec('ROLLBACK');
         throw error;
     }
-}
-
-// Demo credentials keep the local preview usable on a fresh database.
-if (!db.prepare('SELECT id FROM users WHERE email = ? COLLATE NOCASE').get('test-local@example.com')) {
-    db.prepare('INSERT OR IGNORE INTO users (id, firstname, lastname, email, password) VALUES (?, ?, ?, ?, ?)')
-        .run('demo-local', 'Тестовый', 'Пользователь', 'test-local@example.com', bcrypt.hashSync('testpass123', 12));
 }
 
 export function allUsers() { return db.prepare('SELECT * FROM users').all(); }

@@ -50,10 +50,10 @@ export default function LoginPage() {
 
     // ==================== STATE LOCAL ====================
     // Email saisi par l'utilisateur
-    const [email, setEmail] = useState('test-local@example.com');
+    const [email, setEmail] = useState('');
 
     // Mot de passe saisi
-    const [password, setPassword] = useState('testpass123');
+    const [password, setPassword] = useState('');
 
     const [errors, setErrors] = useState('');
 
@@ -89,7 +89,7 @@ export default function LoginPage() {
                     <CardTitle className="text-3xl">{"Войти"}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p className="mb-4 text-sm text-gray-600">Данные тестового аккаунта уже заполнены. Нажмите «Войти».</p>
+                    <p className="mb-4 text-sm text-gray-600">Введите адрес электронной почты и пароль существующего аккаунта или зарегистрируйтесь.</p>
                     {/* Formulaire de connexion */}
                     <form onSubmit={handleSubmit} className="space-y-6">
                         {errors && <p role="alert" className="text-red-600">{errors}</p>}
